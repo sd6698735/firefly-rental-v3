@@ -8,5 +8,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    target: ['es2020', 'chrome80', 'safari13.1'],
+    cssTarget: ['chrome80', 'safari13.1'],
   },
 });
