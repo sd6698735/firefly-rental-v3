@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  /* 方案三核心配色：奶油艺术纸白 + 活力电光蓝 + 日光亮黄 + 多巴胺点缀 */
+  --paper: #F7F4EC;
+  --paper-bright: #FFFDF8;
+  --ink: #111A3A;
+  --ink-muted: #465070;
+  --cobalt: #1A4BFF;
+  --cobalt-deep: #1236C4;
+  --sun: #FFD600;
+  --sun-soft: #FFE135;
+  --coral: #FF4D8D;
+  --peach: #FF6B2C;
+  --mint: #00C896;
+  --lavender: #9B6BFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Syne', 'Noto Sans SC', sans-serif;
+}
+
+.font-num {
+  font-family: 'Space Grotesk', 'JetBrains Mono', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* 艺术画纸微网格背景（轻透不抢眼） */
+.bg-swiss-paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(17, 26, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 26, 58, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* 丝网印刷网点纹理叠加 */
+.bg-halftone-blue {
+  background-image: radial-gradient(rgba(26, 75, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.2px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+/* 硬核印刷偏移阴影（深海军蓝，拒绝死黑） */
+.poster-shadow {
+  box-shadow: 5px 5px 0px #111A3A;
+}
+
+.poster-shadow-sm {
+  box-shadow: 3px 3px 0px #111A3A;
+}
+
+.poster-shadow-blue {
+  box-shadow: 6px 6px 0px #1A4BFF;
+}
+
+.poster-shadow-sun {
+  box-shadow: 6px 6px 0px #FFD600;
+}
+
+/* 实体按键触感 */
+.tactile-btn {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms ease, color 140ms ease;
+}
+
+.tactile-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #111A3A;
+}
+
+.tactile-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111A3A;
+}
+
+/* 乙烯基倾斜贴纸悬停弹正 */
+.sticker-tilt-left {
+  transform: rotate(-2.5deg);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sticker-tilt-left:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.sticker-tilt-right {
+  transform: rotate(2.5deg);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sticker-tilt-right:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* 电影胶片齿孔条 */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 8px,
+    #F7F4EC 8px,
+    #F7F4EC 18px,
+    transparent 18px,
+    transparent 26px
+  );
+}
+
+/* 艺术幕布微妙织物高光 */
+.fabric-sheen {
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 42%, rgba(17, 26, 58, 0.14) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 7px);
+}
+
+/* 无限跑马灯 */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 缓慢旋转印章 */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: slow-spin 18s linear infinite;
+}
+
+/* 隐藏横向滚动条（用于移动端分类胶囊） */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 微信 H5 底部安全区 */
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* 印刷级 A4 协议导出 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+  }
+}
